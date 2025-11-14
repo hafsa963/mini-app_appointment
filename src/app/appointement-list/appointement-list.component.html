@@ -1,0 +1,72 @@
+
+ 
+<p>appointement-list works!</p>
+<!-- <p>{{appointment.id}} </p>
+<p>{{appointment.title}} </p>
+<p>{{appointment.date}} </p> -->
+
+<!-- <div>
+    <input [(ngModel)] = "newAppointmenttitle" placeholder="appointment description  ">
+     <input  [(ngModel)] = "newAppointmendate"    placeholder="appointment date" type="date">
+     <button (click)="addAppointment()" style="    width: 55px;
+    /* background-color: rgb(0, 0, 0); */
+    height: 35px;">add</button>
+
+
+
+     
+</div> -->
+
+
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+
+      <form>
+        <div class="mb-4">
+          <label for="appointmentDescription" class="form-label">Appointment Description</label>
+          <input
+            type="text"
+            class="form-control"
+            id="appointmentDescription"
+            [(ngModel)]="newAppointmenttitle"
+            name="appointmentDescription"
+            placeholder="Enter appointment description"
+          >
+          <div class="form-text">We'll never share your information with anyone else.</div>
+        </div>
+
+        <div class="mb-4">
+          <label for="appointmentDate" class="form-label">Appointment Date</label>
+          <input
+            type="date"
+            class="form-control"
+            id="appointmentDate"
+            [(ngModel)]="newAppointmendate"
+            name="appointmentDate"
+          >
+        </div>
+
+        <button type="button" (click)="addAppointment()" class="btn btn-primary w-30">
+          Submit
+        </button>
+      </form>
+
+      <ul class="list-group mt-4">
+        <li
+          *ngFor="let appointement of appointements; index as i"
+          class="list-group-item d-flex justify-content-between align-items-center"
+        >
+          <div>
+            <strong>{{ appointement.title }}</strong><br>
+            <small>{{ appointement.date | date:'yyyy-MM-dd' }}</small>
+          </div>
+          <button (click)="deleteAppointement(i)" class="btn btn-outline-danger btn-sm">
+            Delete
+          </button>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+</div>
